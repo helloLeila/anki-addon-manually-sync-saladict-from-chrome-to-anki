@@ -10,15 +10,15 @@ An **Anki desktop add-on** that turns words saved in Saladict for Chrome into fl
 
 [安装步骤](#二-安装-anki-和两个插件) · [第一次同步](#三-第一次同步) · [常见问题](#四-常见问题)
 
-假设你在一篇论文的实验结果里读到这句话。
+比如，一篇论文这样描述实验结果。
 
 > The results were **robust** across different datasets.
 
 这里的 `robust` 怎么理解？换了几个数据集，实验结果依然稳定。读到这里，在 Chrome 里选中 `robust`，用沙拉查词把「稳健的」和这句原文一起存进生词本，接着读。
 
-读完手头几篇论文，打开 Anki，点 **工具 → 同步沙拉生词**，选择「英语::生词」牌组，点 **开始同步**。这几篇论文里收藏的新词就都有了各自的卡片。
+读完手头几篇论文，打开 Anki，点 **工具 → 同步沙拉生词**，选择「英语::生词」牌组，点 **开始同步**。插件会跳过重复词条，把新词做成卡片。
 
-复习时，卡片正面只有 **robust**。先想想论文里说的是什么保持了稳定，再翻到背面，看看当时保存的释义和原句。给这次回忆打分后，Anki 会安排下次复习。
+复习时，卡片正面只有 **robust**。先回想作者说的是什么、在什么条件下依然稳定，再翻到背面，看看当时保存的释义和原句。给这次回忆打分后，Anki 会安排下次复习。
 
 **已经安装 Anki 和 AnkiConnect？** 下载上方的 `.ankiaddon`，在 Anki 里点 **工具 → 插件 → 从文件安装**，选中原文件，重启 Anki。若你下载的是源码 ZIP 或已用 Git 克隆仓库，可按[手动安装步骤](#从源码手动安装)操作。
 
@@ -241,7 +241,7 @@ python3 -ISB tests/test_sync.py
 
 Windows 终端可将以上命令中的 `python3` 换成 `python.exe`。
 
-[GitHub Actions 测试记录](https://github.com/helloLeila/anki-saladict-sync/actions/runs/51934109199)中，Windows Server 2025 x64 的 CPython 3.10、3.11、3.12、3.13、3.14 和 macOS 15 的 CPython 3.13、3.14 都通过了运行时预检和自动化测试。Windows 上的 CPython 3.9 尚未验证。Windows 验收还需用独立测试用户和合成生词检查安装、配置、首次导入与重复同步。
+[GitHub Actions 测试记录](https://github.com/helloLeila/anki-saladict-sync/actions/runs/51935249732)中，Windows Server 2025 x64 的 CPython 3.10、3.11、3.12、3.13、3.14 和 macOS 15 的 CPython 3.13、3.14 都通过了运行时预检和自动化测试。Windows 上的 CPython 3.9 尚未验证。Windows 验收还需用独立测试用户和合成生词检查安装、配置、首次导入与重复同步。
 
 macOS 已用合成数据在 CPython 3.9.6、3.10.21、3.11.16、3.12.14、3.13.4、3.13.17 和 3.14.7 上完成隔离回归，其中 3.13.17 来自 Anki 26.11 内置解释器。仓库中的 24 项测试覆盖动态库解压、互斥锁、Windows 路径、快照复制、基础卡与填空卡校验、批量报错提示、首次自动创建、已有类型复用、缺字段阻断、创建超时重试、手动选择、目录校验、查询缺失、写入内容不符及批次间切换用户或牌组。真实 Chrome 生词库及各版本 Anki 桌面安装仍待验证。
 
@@ -352,3 +352,87 @@ Run the same command from Tools after each reading session. The add-on skips ent
 | Verification failed | Look up the note ID and field in Anki’s Browse window. Earlier batches may already be saved. Retry after checking the notes. |
 
 To update, wait for the current import to finish and install the latest release file. Worker changes apply on the next sync. Restart Anki to load menu changes. Pulling changes into a separate Git clone only updates that clone.
+
+### 5. Customize the note type and templates
+
+The first import creates a basic note type called `Saladict Word` if needed. Existing templates and styling are preserved. If required fields are missing, the import stops and lists them.
+
+To set it up manually, go to **Tools → Manage Note Types → Add**, choose **Basic**, and name it `Saladict Word`. Under **Fields**, rename Front to `Text` and Back to `Translation`. Add the other eight fields and move `Date` to the first position. Field names are case-sensitive.
+
+| Field | Value |
+| --- | --- |
+| `Date` | Date value used for duplicate detection |
+| `Text` | Word or phrase, also used for duplicate detection |
+| `Translation` | Saved definition or translation |
+| `Context` | Original sentence or passage |
+| `ContextCloze` | Plain context for basic cards, cloze markup for cloze cards |
+| `Note` | Personal annotation |
+| `Title` | Source page title |
+| `Url` | Source URL |
+| `Favicon` | Reserved, currently empty |
+| `Audio` | Reserved, currently empty |
+
+Open **Cards** and save these templates for a basic card.
+
+**Front**
+
+```html
+<div>{{Text}}</div>
+```
+
+**Back**
+
+```html
+{{FrontSide}}
+<hr id="answer">
+{{#Translation}}<div>{{Translation}}</div>{{/Translation}}
+{{#Context}}<p>{{Context}}</p>{{/Context}}
+{{#Note}}<p>{{Note}}</p>{{/Note}}
+{{#Title}}<small>{{Title}}</small>{{/Title}}
+```
+
+For fill-in-the-blank practice, choose **Cloze** when creating the note type, keep the ten fields above and use `{{cloze:ContextCloze}}` on both sides. [Anki note types and fields](https://docs.ankiweb.net/manual/editing)
+
+### 6. Build and test
+
+#### Build from source
+
+With Git installed, run these commands in a terminal or PowerShell. If you already have a clone, open its root directory instead.
+
+```bash
+git clone https://github.com/helloLeila/anki-saladict-sync.git
+cd anki-saladict-sync
+```
+
+Run the following command from the folder containing `__init__.py` and `manifest.json`.
+
+```bash
+git archive --format=zip --output=../saladict-sync-20261226.6.ankiaddon HEAD -- __init__.py manifest.json reader.py sync.py v8_decoder.py vendor licenses LICENSE
+```
+
+The output appears one directory above the repository. Running the command again replaces that file. It packages committed files from `HEAD`, including licenses. The add-on entry point must be at the root of the archive. [Anki packaging guide](https://docs.ankiweb.net/addons/sharing)
+
+#### Runtime and storage
+
+The worker needs an independently executable CPython 3.9–3.14 interpreter matching the platform. It checks Anki’s bundled runtime first. Windows also checks Python registry entries and PATH. If Anki provides only an embedded runtime, a compatible standalone interpreter is required. Node.js and additional Python packages are unnecessary.
+
+On Windows, the add-on looks for profiles in `%LOCALAPPDATA%\Google\Chrome\User Data` and uses a byte-range lock to prevent concurrent imports. The bundled [Zstandard 1.5.7](https://github.com/facebook/zstd/releases/tag/v1.5.7) Windows DLL comes from `zstd-v1.5.7-win64.zip`. Its SHA-256 is `8f07e1112ed283e5cd2798833e9a3c32d8961381bc36da04af57a1b0ca9bd40b`.
+
+The add-on copies Saladict record files to a temporary folder, removes the copy after reading and writes through local AnkiConnect in batches of up to 50. A decoding error stops the import before writes. A later failure can leave completed batches in Anki.
+
+#### Run isolated checks
+
+From the repository root, run the following commands. On Windows, use `python.exe` in place of `python3`. The preflight prints `ready` on success. The tests use synthetic data and mock AnkiConnect. Start normal imports from the Tools menu. The worker’s `--sync` option is for internal use.
+
+```bash
+python3 -ISB sync.py --check-runtime
+python3 -ISB tests/test_sync.py
+```
+
+[CI results](https://github.com/helloLeila/anki-saladict-sync/actions/runs/51935249732) cover Windows Server 2025 x64 with CPython 3.10–3.14 and macOS 15 with CPython 3.13–3.14. Windows Python 3.9 remains untested. Local macOS checks also passed on 3.9.6, 3.10.21, 3.11.16, 3.12.14, 3.13.4, Anki’s 3.13.17 and 3.14.7. The 24 tests cover decompression, locking, profile paths, decoding, note creation, retries and write verification. Live Chrome data and end-to-end desktop installation still need verification.
+
+[Menu](./__init__.py) · [Chrome reader](reader.py) · [V8 decoder](v8_decoder.py) · [Sync and verification](sync.py)
+
+### 7. License
+
+Original project code is licensed under the [GNU Affero General Public License, version 3 or later](LICENSE) (`AGPL-3.0-or-later`). Bundled [dfindexeddb](licenses/dfindexeddb-20260210/LICENSE) and [libzstd](licenses/libzstd-1.5.7/LICENSE) retain their Apache-2.0 and BSD licenses respectively.
