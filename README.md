@@ -80,6 +80,10 @@ The screenshot shows `Default` and `AI`. Select the Chrome profile where you sav
 
 Click **开始同步** (Start sync) and keep this profile open. The add-on reads the newest entries first and creates the `Saladict Word` note type if needed.
 
+<img src="docs/images/anki-deck.png" width="705" alt="Anki deck list showing 8 under New for the AI deck">
+
+Open **Decks** and find the deck you selected. Here, Anki shows 8 new cards in `AI`. Click the deck to start studying. For the number of notes added by this sync, check **新增** in the completion message.
+
 If `robust` is your only saved word and is new to this profile, expect **已核对 1 条，新增 1 条，跳过 0 条** (1 checked, 1 added, 0 skipped). Open **Browse**, paste the search below and press Enter. Substitute your actual deck name.
 
 ```text
