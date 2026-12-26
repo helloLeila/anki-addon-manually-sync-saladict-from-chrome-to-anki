@@ -66,11 +66,17 @@ Check that `addons21/leila_saladict_sync/__init__.py` exists directly at this pa
 
 Open **Tools → 同步沙拉生词**. The main toolbar’s Sync button handles Anki’s own collection sync.
 
+<img src="docs/images/anki-tools.png" width="285" alt="Anki Tools menu with 同步沙拉生词 highlighted at the bottom">
+
 | Control | What to select |
 | --- | --- |
 | Anki 用户 | The active Anki profile. To change it, click **切换用户…** (Switch Profile), select the profile and reopen the dialog. |
 | Chrome 配置 | Select the folder name from `chrome://version`. A single available profile is selected automatically. |
 | 目标牌组 | The first regular deck is selected each time. Choose `English::Vocabulary` if you created it above. |
+
+<img src="docs/images/sync-dialog.png" width="449" alt="Sync dialog with Chrome profile Default and target deck AI">
+
+The screenshot shows `Default` and `AI`. Select the Chrome profile where you saved the word and the deck you want to study.
 
 Click **开始同步** (Start sync) and keep this profile open. The add-on reads the newest entries first and creates the `Saladict Word` note type if needed.
 
