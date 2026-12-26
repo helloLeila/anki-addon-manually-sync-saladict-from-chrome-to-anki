@@ -45,7 +45,7 @@ jobs:
       - name: Package runtime and licenses
         run: |
           version=$(jq -r .human_version manifest.json)
-          git archive --format=zip --output="saladict-sync-$version.ankiaddon" HEAD -- __init__.py manifest.json reader.py sync.py v8_decoder.py vendor licenses
+          git archive --format=zip --output="saladict-sync-$version.ankiaddon" HEAD -- __init__.py manifest.json reader.py sync.py v8_decoder.py vendor licenses LICENSE
           unzip -t "saladict-sync-$version.ankiaddon"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

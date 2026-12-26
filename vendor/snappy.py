@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Decode raw Snappy blocks (without stream framing)."""
 
 _MAX_OUTPUT = 64 * 1024 * 1024

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 import json
 import os
 import platform
@@ -135,6 +136,12 @@ def choose_target():
     else:
         decks.setPlaceholderText("没有可用的普通牌组")
     form.addRow("目标牌组", decks)
+    notice = QLabel(
+        "开始同步后会读取整个生词本。例句、笔记、网页标题和完整网址会随新词写入 Anki，"
+        "并可能随 Anki 云同步上传到 AnkiWeb。"
+    )
+    notice.setWordWrap(True)
+    form.addRow(notice)
     if not chrome.count():
         form.addRow(QLabel("请先在 Chrome 的沙拉查词中收藏生词，再重新打开此窗口。"))
     if not decks.count():

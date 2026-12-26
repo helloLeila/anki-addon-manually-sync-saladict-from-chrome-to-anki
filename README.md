@@ -1,10 +1,10 @@
 # 沙拉生词同步到 Anki
 
-**[下载插件 20261226.5（.ankiaddon）](https://github.com/helloLeila/leila_saladict_sync/releases/download/v20261226.5/saladict-sync-20261226.5.ankiaddon)** · [安装步骤](#二-安装-anki-和两个插件) · [第一次同步](#三-第一次同步)
+**[下载插件 20261226.6（.ankiaddon）](https://github.com/helloLeila/leila_saladict_sync/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)** · [安装步骤](#二-安装-anki-和两个插件) · [第一次同步](#三-第一次同步)
 
 在 Chrome 里用沙拉查词收藏生词，再到同一台电脑的 Anki 桌面版里点 **工具 → 同步沙拉生词**。插件把新词做成卡片，正面显示单词，背面显示你保存的释义、例句、笔记和网页标题。
 
-**首次同步会读取所选 Chrome 配置的整个生词本。** 下面用 `example` 演示操作。生词本里已有的其他词也会一起处理。
+**首次同步会读取所选 Chrome 配置的整个生词本。** 导入的笔记可能包含上下文、个人笔记、网页标题和完整网址（包括查询参数）。如果使用 Anki 的云同步，这些内容可能随笔记同步到 AnkiWeb。
 
 适用平台为 Apple Silicon Mac 和 Windows x64（测试版），两者使用同一个安装包。Windows 仍待桌面安装和实际导入验证。Intel Mac、Windows ARM64、32 位 Windows 和 Linux 暂未支持。
 
@@ -43,7 +43,7 @@
 
 **编号 `2055492159` 只用于 AnkiConnect。「沙拉生词同步」用 `.ankiaddon` 文件安装。**
 
-1. [下载 saladict-sync-20261226.5.ankiaddon](https://github.com/helloLeila/leila_saladict_sync/releases/download/v20261226.5/saladict-sync-20261226.5.ankiaddon)。已有安装包可跳过此步。只有 Git 源码时，可以[自行打包](#六-开发与验证)。
+1. [下载 saladict-sync-20261226.6.ankiaddon](https://github.com/helloLeila/leila_saladict_sync/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)。已有安装包可跳过此步。只有 Git 源码时，可以[自行打包](#六-开发与验证)。
 2. 在下载目录中找到后缀为 `.ankiaddon` 的文件，**直接保留原文件，无需解压**。GitHub 页面上的 Source code 压缩包供开发使用。
 3. 回到 Anki 的 **工具 → 插件**，点 **从文件安装**（Install from file），选择 `.ankiaddon` 文件并确认。
 4. 确认列表中的 AnkiConnect 和「沙拉生词同步」都已启用。完全退出 Anki（Mac 按 `⌘Q`），再打开一次，进入要接收生词的本地用户。
@@ -92,7 +92,7 @@
 
 | 现象 | 检查方法 |
 | --- | --- |
-| 找不到下载文件 | 确认已登录 GitHub 且能访问仓库。在 [Releases](https://github.com/helloLeila/leila_saladict_sync/releases) 的 Assets 下选择 .ankiaddon 文件 |
+| 找不到下载文件 | 在 [Releases](https://github.com/helloLeila/leila_saladict_sync/releases) 的 Assets 下选择 .ankiaddon 文件 |
 | 「开始同步」是灰色的 | 选中 Chrome 配置和目标牌组。没有普通牌组时，回到 Anki 创建牌组，再打开同步窗口 |
 | 找不到“同步沙拉生词” | 到 **工具 → 插件** 确认已安装并启用“沙拉生词同步”，然后重启 Anki |
 | AnkiConnect 未就绪 | 检查插件是否启用、目标用户是否已打开。本版使用 API v6 和默认本地端口，未提供 API 密钥配置 |
@@ -153,7 +153,7 @@
 
 ### （一） 从源码生成安装包
 
-使用已安装 Git 且有仓库读取权限的电脑。在终端或 PowerShell 中进入想存放项目的目录，执行以下命令。已经克隆过仓库的用户可以直接进入项目目录。
+在已安装 Git 的电脑上操作。在终端或 PowerShell 中进入想存放项目的目录，执行以下命令。已经克隆过仓库的用户可以直接进入项目目录。
 
 ```bash
 git clone https://github.com/helloLeila/leila_saladict_sync.git
@@ -163,16 +163,16 @@ cd leila_saladict_sync
 在仓库根目录应能看到 `__init__.py` 和 `manifest.json`。执行下面一条命令即可从当前提交生成安装包。
 
 ```bash
-git archive --format=zip --output=../saladict-sync-20261226.5.ankiaddon HEAD -- __init__.py manifest.json reader.py sync.py v8_decoder.py vendor licenses
+git archive --format=zip --output=../saladict-sync-20261226.6.ankiaddon HEAD -- __init__.py manifest.json reader.py sync.py v8_decoder.py vendor licenses LICENSE
 ```
 
-文件位于仓库的**上一级目录**，名为 `saladict-sync-20261226.5.ankiaddon`。按第二节「从文件安装」的第 3 步继续。再次执行会更新同名文件。命令只打包 `HEAD` 中的运行文件和依赖许可证，工作区中尚未提交的改动不会进入安装包。
+文件位于仓库的**上一级目录**，名为 `saladict-sync-20261226.6.ankiaddon`。按第二节「从文件安装」的第 3 步继续。再次执行会更新同名文件。命令只打包 `HEAD` 中的运行文件和依赖许可证，工作区中尚未提交的改动不会进入安装包。
 
 Anki 要求入口文件位于压缩包根目录。直接压缩整个仓库会多出一层目录。[Anki 插件打包说明](https://docs.ankiweb.net/addons/sharing)
 
 ### （二） 运行环境和数据处理
 
-插件在临时目录读取 Chrome 数据快照，经本机 AnkiConnect 的 `127.0.0.1:8765` 接口写入，每批最多 50 条。解码错误会在写入前中止。写入过程中失败时，已成功的批次可能已经保存，先查看统计和笔记内容，再按需重试。
+插件在本机临时目录复制所选配置中沙拉查词的数据库记录文件，读取结束后清理临时副本，经本机 AnkiConnect 的 `127.0.0.1:8765` 接口写入，每批最多 50 条。解码错误会在写入前中止。写入过程中失败时，已成功的批次可能已经保存，先查看统计和笔记内容，再按需重试。
 
 插件需要可独立执行的 CPython 3.9–3.14。macOS 使用 arm64，Windows 使用 x64。优先寻找 Anki 随附的解释器，Windows 还会检查 Python 注册表项和 PATH。若 Anki 仅提供嵌入式运行时，需要已有的兼容 python.exe。插件无需 Node.js 或额外 Python 包。
 
@@ -194,3 +194,9 @@ Windows 终端可将以上命令中的 `python3` 换成 `python.exe`。
 macOS 已用合成数据在 CPython 3.9.6、3.10.21、3.11.16、3.12.14、3.13.4、3.13.17 和 3.14.7 上完成隔离回归，其中 3.13.17 来自 Anki 26.11 内置解释器。仓库中的 24 项测试覆盖动态库解压、互斥锁、Windows 路径、快照复制、基础卡与填空卡校验、批量报错提示、首次自动创建、已有类型复用、缺字段阻断、创建超时重试、手动选择、目录校验、查询缺失、写入内容不符及批次间切换用户或牌组。真实 Chrome 生词库及各版本 Anki 桌面安装仍待验证。
 
 入口在 [__init__.py](__init__.py)，[reader.py](reader.py) 定位并复制数据库，[v8_decoder.py](v8_decoder.py) 解码词条，[sync.py](sync.py) 完成去重和写入核验。随包依赖的许可证见 [licenses](licenses/)。
+
+## 七. 开源许可
+
+本项目的原创代码按 [GNU Affero General Public License 第 3 版或任何后续版本](LICENSE)（`AGPL-3.0-or-later`）发布。[源码与构建说明](https://github.com/helloLeila/leila_saladict_sync#六-开发与验证)可公开查阅。
+
+随包提供的 [dfindexeddb](licenses/dfindexeddb-20260210/LICENSE) 使用 Apache-2.0 许可证，[libzstd](licenses/libzstd-1.5.7/LICENSE) 使用 BSD 许可证。两种平台使用的 libzstd 版本均为 [1.5.7](https://github.com/facebook/zstd/releases/tag/v1.5.7)。

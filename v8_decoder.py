@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Decode the Chrome IndexedDB / V8 subset used by Saladict records."""
 
 import math

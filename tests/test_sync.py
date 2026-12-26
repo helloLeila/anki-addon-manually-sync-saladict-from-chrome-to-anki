@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Run with python3 -ISB tests/test_sync.py in the source directory."""
 import io
 import json

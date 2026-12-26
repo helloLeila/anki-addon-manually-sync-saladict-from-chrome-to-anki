@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 # 从沙拉生词本读取词条，通过 AnkiConnect 增量导入本地 Anki。
 import errno
 import html
