@@ -1,10 +1,10 @@
-# Saladict for Chrome → Anki
+# Chrome Saladict to Anki
 
 **English** · [简体中文](./README.zh-CN.md)
 
 An **Anki desktop add-on** that turns words saved in Saladict for Chrome into flashcards with definitions, original sentences and notes.
 
-**[Download the add-on (.ankiaddon)](https://github.com/helloLeila/anki-saladict-sync/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)** · [Latest release](https://github.com/helloLeila/anki-saladict-sync/releases/latest) · [Installation](#install) · [First sync](#first-sync) · [Troubleshooting](#help)
+**[Download the add-on (.ankiaddon)](https://github.com/helloLeila/chrome-saladict-to-anki/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)** · [Latest release](https://github.com/helloLeila/chrome-saladict-to-anki/releases/latest) · [Installation](#install) · [First sync](#first-sync) · [Troubleshooting](#help)
 
 Imagine you come across this sentence in a paper.
 
@@ -34,7 +34,7 @@ Apple Silicon Macs and Windows x64 (beta) use the same file. Windows desktop ins
 1. Download [Anki Desktop](https://apps.ankiweb.net/#download). On [macOS](https://docs.ankiweb.net/manual/platform/mac/installing), open the DMG and drag Anki to Applications. On [Windows](https://docs.ankiweb.net/manual/platform/windows/installing), run the x64 installer. Open Anki, complete the first launch and select a profile.
 2. Use an existing regular deck or choose **Create Deck**. Enter `English::Vocabulary` to create a subdeck called Vocabulary under English.
 3. Install [AnkiConnect](https://ankiweb.net/shared/info/2055492159) through **Tools → Add-ons → Get Add-ons**. Enter `2055492159` and confirm. This code is for AnkiConnect only.
-4. Download the `.ankiaddon` file under **Assets** on the [latest release page](https://github.com/helloLeila/anki-saladict-sync/releases/latest). In **Tools → Add-ons → Install from file**, select the file as downloaded. Leave it compressed.
+4. Download the `.ankiaddon` file under **Assets** on the [latest release page](https://github.com/helloLeila/chrome-saladict-to-anki/releases/latest). In **Tools → Add-ons → Install from file**, select the file as downloaded. Leave it compressed.
 5. Make sure both AnkiConnect and **沙拉生词同步** are enabled. Quit Anki completely (⌘Q on macOS), reopen it and look for **Tools → 同步沙拉生词**. The add-on’s own controls are in Chinese. Choose **取消** (Cancel) to check the dialog without importing anything.
 
 ### Manual installation from a ZIP or Git clone
@@ -58,7 +58,7 @@ addons21/
     └── licenses/
 ```
 
-Check that `addons21/leila_saladict_sync/__init__.py` exists directly at this path. An extra `anki-saladict-sync-main` folder prevents loading. Reopen Anki and check the Tools menu.
+Check that `addons21/leila_saladict_sync/__init__.py` exists directly at this path. An extra `chrome-saladict-to-anki-main` folder prevents loading. Reopen Anki and check the Tools menu.
 
 <a id="first-sync"></a>
 
@@ -96,7 +96,7 @@ Run the same command from Tools after each reading session. The add-on skips ent
 
 | Problem | What to check |
 | --- | --- |
-| Missing download or menu item | Find the `.ankiaddon` under [Releases](https://github.com/helloLeila/anki-saladict-sync/releases), enable it in **Tools → Add-ons** and restart Anki. |
+| Missing download or menu item | Find the `.ankiaddon` under [Releases](https://github.com/helloLeila/chrome-saladict-to-anki/releases), enable it in **Tools → Add-ons** and restart Anki. |
 | Start button disabled | Select a Chrome profile and a regular deck. Create a deck if needed and reopen the dialog. |
 | No saved words found | Check the folder in `chrome://version`, the word list and the extension ID `cdonnmffkdaoajfknoeeecmchibpmkmg` in `chrome://extensions`. |
 | AnkiConnect unavailable | Enable AnkiConnect and open your profile. The add-on uses API v6 at `127.0.0.1:8765` and has no API key setting. |
@@ -155,8 +155,8 @@ For fill-in-the-blank practice, choose **Cloze** when creating the note type, ke
 With Git installed, run these commands in a terminal or PowerShell. If you already have a clone, open its root directory instead.
 
 ```bash
-git clone https://github.com/helloLeila/anki-saladict-sync.git
-cd anki-saladict-sync
+git clone https://github.com/helloLeila/chrome-saladict-to-anki.git
+cd chrome-saladict-to-anki
 ```
 
 Run the following command from the folder containing `__init__.py` and `manifest.json`.
@@ -184,7 +184,7 @@ python3 -ISB sync.py --check-runtime
 python3 -ISB tests/test_sync.py
 ```
 
-[CI results](https://github.com/helloLeila/anki-saladict-sync/actions/runs/51935249732) cover Windows Server 2025 x64 with CPython 3.10–3.14 and macOS 15 with CPython 3.13–3.14. Windows Python 3.9 remains untested. Local macOS checks also passed on 3.9.6, 3.10.21, 3.11.16, 3.12.14, 3.13.4, Anki’s 3.13.17 and 3.14.7. The 24 tests cover decompression, locking, profile paths, decoding, note creation, retries and write verification. Live Chrome data and end-to-end desktop installation still need verification.
+[CI results](https://github.com/helloLeila/chrome-saladict-to-anki/actions/runs/51935249732) cover Windows Server 2025 x64 with CPython 3.10–3.14 and macOS 15 with CPython 3.13–3.14. Windows Python 3.9 remains untested. Local macOS checks also passed on 3.9.6, 3.10.21, 3.11.16, 3.12.14, 3.13.4, Anki’s 3.13.17 and 3.14.7. The 24 tests cover decompression, locking, profile paths, decoding, note creation, retries and write verification. Live Chrome data and end-to-end desktop installation still need verification.
 
 [Menu](./__init__.py) · [Chrome reader](reader.py) · [V8 decoder](v8_decoder.py) · [Sync and verification](sync.py)
 
