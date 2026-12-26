@@ -1,0 +1,54 @@
+name: Test and package Saladict
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15]
+        python: ['3.13', '3.14']
+        include:
+          - os: windows-2025
+            python: '3.10'
+          - os: windows-2025
+            python: '3.11'
+          - os: windows-2025
+            python: '3.12'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -ISB -X utf8 sync.py --check-runtime
+      - run: python -ISB -X utf8 tests/test_sync.py
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Package runtime and licenses
+        run: |
+          version=$(jq -r .human_version manifest.json)
+          git archive --format=zip --output="saladict-sync-$version.ankiaddon" HEAD -- __init__.py manifest.json reader.py sync.py v8_decoder.py vendor licenses
+          unzip -t "saladict-sync-$version.ankiaddon"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: saladict-sync
+          path: '*.ankiaddon'
+          if-no-files-found: error
