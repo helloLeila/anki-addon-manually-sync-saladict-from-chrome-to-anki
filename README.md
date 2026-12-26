@@ -1,19 +1,21 @@
 # 沙拉生词同步 Anki 插件
 
-在 Apple Silicon Mac 的原生 arm64 Anki 桌面版中，将 Chrome 沙拉查词生词本中的新词、翻译、例句和笔记添加到所选牌组。每次手动同步只添加新笔记。Chrome 中删除的词仍会保留在 Anki 中。
+在 Anki 桌面版中，将 Chrome 沙拉查词生词本中的新词、翻译、例句和笔记添加到所选牌组。每次手动同步只添加新笔记。Chrome 中删除的词仍会保留在 Anki 中。
 
 **首次安装或卸载后重装，从「工具 → 插件」开始。** 安装并启用本插件、重启 Anki 后，「工具」菜单才会出现「同步沙拉生词」。点击它会打开配置窗口，点「开始同步」才会执行导入。
+
+**平台状态**：Apple Silicon Mac 已完成隔离测试。Windows x64 为待验证版本，使用同一个安装包。Windows ARM64、32 位 Windows、Intel Mac 和 Linux 暂未支持。
 
 ## 一. 安装插件
 
 ### （一） 从本地文件安装
 
-当前版本通过本地文件 `saladict-sync-20261226.4.ankiaddon` 安装。**`20261226.4` 仅为本地版本号，用于标识安装包。** 将来在 AnkiWeb 上架后，请从“沙拉生词同步”的 AnkiWeb 页面获取平台分配的插件编号。
+当前版本通过本地文件 `saladict-sync-20261226.5.ankiaddon` 安装。**`20261226.5` 仅为本地版本号，用于标识安装包。** 将来在 AnkiWeb 上架后，请从“沙拉生词同步”的 AnkiWeb 页面获取平台分配的插件编号。
 
 1. 打开 Anki 的 **工具 → 插件**（Tools → Add-ons）。
 2. 如果尚未安装 **AnkiConnect**，请在 [AnkiWeb 插件列表](https://ankiweb.net/shared/addons) 搜索 AnkiConnect，从其详情页的 Download 区域复制安装编号。在 Anki 插件窗口点 **获取插件**（Get Add-ons），输入该编号并确认安装 AnkiConnect。
-3. 回到插件窗口，点 **从文件安装**（Install from file），直接选择 `saladict-sync-20261226.4.ankiaddon`，无需解压。
-4. 确认 **AnkiConnect** 和 **沙拉生词同步** 都已启用。按 **⌘Q** 完全退出 Anki，再重新打开并进入目标用户。
+3. 回到插件窗口，点 **从文件安装**（Install from file），直接选择 `saladict-sync-20261226.5.ankiaddon`，无需解压。
+4. 确认 **AnkiConnect** 和 **沙拉生词同步** 都已启用。完全退出 Anki（macOS 可按 **⌘Q**），再重新打开并进入目标用户。
 5. **只验证安装时**，点 **工具 → 同步沙拉生词**，检查窗口是否显示 Anki 用户、Chrome 配置和目标牌组，然后点 **取消**。这一步不会写入笔记。准备正式导入时，再按第二节检查设置。
 
 ### （二） 已加载插件的后台更新
@@ -25,10 +27,10 @@
 在仓库根目录打开终端。这里应能看到 `__init__.py` 和 `manifest.json`。执行下面一条命令即可从当前提交生成安装包。
 
 ```bash
-git archive --format=zip --output=../saladict-sync-20261226.4.ankiaddon HEAD -- __init__.py manifest.json reader.py sync.py v8_decoder.py vendor licenses
+git archive --format=zip --output=../saladict-sync-20261226.5.ankiaddon HEAD -- __init__.py manifest.json reader.py sync.py v8_decoder.py vendor licenses
 ```
 
-文件位于仓库的**上一级目录**，名为 `saladict-sync-20261226.4.ankiaddon`。按上一小节安装即可。再次执行会更新同名文件。命令只打包 `HEAD` 中的运行文件和依赖许可证，工作区中尚未提交的改动不会进入安装包。
+文件位于仓库的**上一级目录**，名为 `saladict-sync-20261226.5.ankiaddon`。按上一小节安装即可。再次执行会更新同名文件。命令只打包 `HEAD` 中的运行文件和依赖许可证，工作区中尚未提交的改动不会进入安装包。
 
 Anki 要求入口文件位于压缩包根目录。直接压缩整个仓库会多出一层目录。[Anki 插件打包说明](https://docs.ankiweb.net/addons/sharing)
 
@@ -117,21 +119,25 @@ Anki 要求入口文件位于压缩包根目录。直接压缩整个仓库会多
 | Anki 用户或牌组不匹配 | 通过 **文件 → 切换用户** 打开目标用户，重新打开同步对话框并选择该用户已有的普通牌组 |
 | 找不到数据库或未读到生词 | 按第二节核对 Chrome 配置、扩展 ID 和已保存的词条 |
 | 提示笔记类型或字段错误 | 在「工具 → 管理笔记类型」中核对 `Saladict Word` 的大小写和空格，按提示补齐字段后重试 |
-| 未找到可加载插件依赖的 Python | 确认正在使用原生 arm64 Anki，并检查安装包中是否有 `vendor/libzstd.1.5.7.dylib` |
+| 未找到可加载插件依赖的 Python | 检查解释器架构和 vendor 中的 libzstd 动态库，macOS arm64 用 .dylib，Windows x64 用 .dll |
 | 不支持的 Blink、V8 版本或标签 | 当前解码器支持 Blink 21、V8 15 和 16 的部分结构。反馈时附版本和错误提示即可，省略个人词条和数据库 |
 | 写入核验失败 | 按提示中的笔记编号和字段在浏览器里核对。部分笔记可能已经写入，重复同步会跳过已有词条 |
 
 ## 五. 开发与验证
 
-插件优先探测 Anki 内置 CPython，再查找外部 arm64 CPython。依赖已随包提供，运行时无需 Node.js 或手动安装 Python 包。随包的 libzstd 针对 macOS arm64 构建，当前范围限于 Apple Silicon Mac。
+插件需要可独立执行的 CPython 3.9–3.14。macOS 使用 arm64，Windows 使用 x64。优先寻找 Anki 随附的解释器，Windows 还会检查 Python 注册表项和 PATH。若 Anki 仅提供嵌入式运行时，需要已有的兼容 python.exe。插件无需 Node.js 或额外 Python 包。
 
-在仓库根目录用可用的 arm64 CPython 执行以下两条命令。预检成功会打印 `ready`，测试使用模拟的 AnkiConnect。`sync.py` 仅支持运行时预检参数 `--check-runtime` 和插件内部调用参数 `--sync`。日常同步请只通过 **工具 → 同步沙拉生词** 操作。
+Windows 从 `%LOCALAPPDATA%\Google\Chrome\User Data` 枚举配置，使用字节范围锁防止重复运行。安装包内的 libzstd 1.5.7 按平台加载。Windows DLL 取自 [Zstandard 官方发布包](https://github.com/facebook/zstd/releases/tag/v1.5.7) 的 `zstd-v1.5.7-win64.zip`，DLL 的 SHA-256 为 `8f07e1112ed283e5cd2798833e9a3c32d8961381bc36da04af57a1b0ca9bd40b`。
+
+在仓库根目录用对应平台的 CPython 执行以下两条命令。预检成功会打印 `ready`，测试使用模拟的 AnkiConnect。`sync.py` 仅支持运行时预检参数 `--check-runtime` 和插件内部调用参数 `--sync`。日常同步请只通过 **工具 → 同步沙拉生词** 操作。
 
 ```bash
 python3 -ISB sync.py --check-runtime
 python3 -ISB tests/test_sync.py
 ```
 
-已用合成数据在 CPython 3.9.6、3.10.21、3.11.16、3.12.14、3.13.4、3.13.17 和 3.14.7 上完成隔离回归，其中 3.13.17 来自 Anki 26.11 内置解释器。仓库中的 20 项测试覆盖基础卡与填空卡校验、批量报错提示、首次自动创建、已有类型复用、缺字段阻断、创建超时重试、手动选择、目录校验、查询缺失、写入内容不符及批次间切换用户或牌组。真实 Chrome 生词库及各版本 Anki 桌面安装仍待验证。
+Windows 终端可将以上命令中的 `python3` 换成 `python.exe`。Windows 验收还需用独立测试用户和合成生词检查安装、配置、首次导入与重复同步。
+
+macOS 已用合成数据在 CPython 3.9.6、3.10.21、3.11.16、3.12.14、3.13.4、3.13.17 和 3.14.7 上完成隔离回归，其中 3.13.17 来自 Anki 26.11 内置解释器。仓库中的 24 项测试覆盖动态库解压、互斥锁、Windows 路径、快照复制、基础卡与填空卡校验、批量报错提示、首次自动创建、已有类型复用、缺字段阻断、创建超时重试、手动选择、目录校验、查询缺失、写入内容不符及批次间切换用户或牌组。真实 Chrome 生词库及各版本 Anki 桌面安装仍待验证。
 
 入口在 [__init__.py](__init__.py)，[reader.py](reader.py) 定位并复制数据库，[v8_decoder.py](v8_decoder.py) 解码词条，[sync.py](sync.py) 完成去重和写入核验。随包依赖的许可证见 [licenses](licenses/)。

@@ -1,4 +1,7 @@
+import os
 import shutil
+import stat
+import sys
 import tempfile
 from pathlib import Path
 
@@ -7,6 +10,11 @@ DATABASE = "chrome-extension_cdonnmffkdaoajfknoeeecmchibpmkmg_0.indexeddb.leveld
 
 
 def _chrome_root():
+    if sys.platform == "win32":
+        local = Path(os.environ.get("LOCALAPPDATA", ""))
+        if not local.is_absolute():
+            raise RuntimeError("无法定位 Windows 本地应用数据目录 LOCALAPPDATA")
+        return local / "Google/Chrome/User Data"
     return Path.home() / "Library/Application Support/Google/Chrome"
 
 
@@ -18,8 +26,15 @@ def validate_profile(chrome_profile):
         or chrome_profile in (".", "..")
         or "/" in chrome_profile
         or "\\" in chrome_profile
+        or (sys.platform == "win32" and (":" in chrome_profile or chrome_profile.endswith((" ", "."))))
     ):
         raise ValueError("Chrome 配置必须是单个目录名")
+
+
+def _is_link(path):
+    if sys.platform == "win32":
+        return bool(path.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+    return path.is_symlink()
 
 
 def _database(chrome_profile):
@@ -27,7 +42,7 @@ def _database(chrome_profile):
     path = _chrome_root()
     for component in (chrome_profile, "IndexedDB", DATABASE):
         path = path / component
-        if path.is_symlink() or not path.is_dir():
+        if not path.is_dir() or _is_link(path):
             return None
     return path
 
@@ -55,10 +70,14 @@ def read(chrome_profile):
 
     with tempfile.TemporaryDirectory() as directory:
         snapshot = Path(directory) / source.name
-        shutil.copytree(source, snapshot, symlinks=True)
-        if any(path.is_symlink() for path in snapshot.rglob("*")):
-            raise ValueError("沙拉生词数据库包含符号链接")
-        # Metadata files such as MANIFEST and LOCK contain no word records.
+        snapshot.mkdir()
+        # Windows may deny access to Chrome's LOCK. Only copy actual record files.
+        for path in source.iterdir():
+            if path.suffix not in (".log", ".ldb"):
+                continue
+            if _is_link(path) or not path.is_file():
+                raise ValueError("沙拉生词数据库记录文件无效或包含链接")
+            shutil.copyfile(path, snapshot / path.name)
         return [
             item
             for path in snapshot.iterdir()

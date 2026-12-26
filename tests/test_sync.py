@@ -1,6 +1,7 @@
 """Run with python3 -ISB tests/test_sync.py in the source directory."""
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -9,6 +10,44 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import sync
+
+
+class RuntimeTests(unittest.TestCase):
+    def test_zstd(self):
+        import zstd
+        frame = bytes.fromhex("28b52ffd200529000068656c6c6f")
+        self.assertEqual(zstd.decompress(frame), b"hello")
+        with self.assertRaises(ValueError):
+            zstd.decompress(frame[:-1])
+
+    def test_lock_and_retry(self):
+        selection = ("测试", "Default", "AI")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sync, "ROOT", Path(tmp)):
+            with patch.object(sync, "sync_notes", side_effect=lambda *args: sync.main(*args)):
+                with self.assertRaisesRegex(RuntimeError, "正在运行"):
+                    sync.main(*selection)
+            with patch.object(sync, "sync_notes") as worker:
+                sync.main(*selection)
+                worker.assert_called_once_with(*selection)
+
+    def test_windows_root_and_invalid_profile(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, LOCALAPPDATA=tmp):
+            with patch.object(sys, "platform", "win32"):
+                self.assertEqual(sync.reader._chrome_root(), Path(tmp) / "Google/Chrome/User Data")
+                for name in ("D:escape", ".. ", "Default."):
+                    with self.assertRaises(ValueError):
+                        sync.reader.validate_profile(name)
+
+    def test_snapshot_skips_lock(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sync.reader, "_chrome_root", return_value=Path(tmp)):
+            database = Path(tmp) / "Default" / "IndexedDB" / sync.reader.DATABASE
+            database.mkdir(parents=True)
+            (database / "LOCK").touch()
+            (database / "000001.log").touch()
+            with patch.object(sync.reader.shutil, "copyfile", wraps=sync.reader.shutil.copyfile) as copy:
+                self.assertEqual(sync.reader.read("Default"), [])
+                self.assertEqual(copy.call_count, 1)
+                self.assertEqual(copy.call_args.args[0].name, "000001.log")
 
 
 class DecoderTests(unittest.TestCase):
@@ -216,7 +255,8 @@ class SyncTests(unittest.TestCase):
             for profile in ("Default", "Profile 2"):
                 (Path(tmp) / profile / "IndexedDB" / sync.reader.DATABASE).mkdir(parents=True)
             (Path(tmp) / "Profile 3").mkdir()
-            (Path(tmp) / "Link").symlink_to(Path(tmp) / "Default")
+            if sys.platform != "win32":
+                (Path(tmp) / "Link").symlink_to(Path(tmp) / "Default")
             self.assertEqual(sync.reader.available_profiles(), ["Default", "Profile 2"])
             for invalid in ("", "..", "../Default", "/tmp"):
                 with self.assertRaises(ValueError):

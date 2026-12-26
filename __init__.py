@@ -1,4 +1,5 @@
 import json
+import os
 import platform
 import shutil
 import subprocess
@@ -18,11 +19,35 @@ PYTHON_FLAGS = ("-I", "-S", "-B", "-X", "utf8")
 VERSIONS = ("3.13", "3.14", "3.12", "3.11", "3.10", "3.9")
 
 
+def windows_candidates(executable, versions):
+    import winreg
+
+    yield executable.with_name("python.exe")
+    yield Path(sys.base_prefix) / "python.exe"
+    for version in versions:
+        key = rf"Software\Python\PythonCore\{version}\InstallPath"
+        for hive in (winreg.HKEY_CURRENT_USER, winreg.HKEY_LOCAL_MACHINE):
+            try:
+                with winreg.OpenKey(hive, key) as entry:
+                    directory = winreg.QueryValueEx(entry, "")[0]
+            except OSError:
+                continue
+            if isinstance(directory, str) and Path(directory).is_absolute():
+                yield Path(directory) / "python.exe"
+    for directory in os.get_exec_path():
+        path = Path(directory)
+        if path.is_absolute() and path.name.casefold() != "windowsapps":
+            yield path / "python.exe"
+
+
 def python_candidates():
     executable = Path(sys.executable).resolve()
     frameworks = executable.parent.parent / "Frameworks/Python.framework/Versions"
     host = f"{sys.version_info.major}.{sys.version_info.minor}"
     versions = sorted(VERSIONS, key=lambda version: version != host)
+    if sys.platform == "win32":
+        yield from windows_candidates(executable, versions)
+        return
     for version in versions:
         yield frameworks / version / "bin" / f"python{version}"
     for version in versions:
@@ -46,8 +71,11 @@ def python_candidates():
 
 
 def run_sync(selection):
-    if platform.system() != "Darwin" or platform.machine() != "arm64":
-        raise RuntimeError("此版本需要 Apple Silicon Mac 和原生 arm64 Anki")
+    if (platform.system(), platform.machine().lower()) not in {
+        ("Darwin", "arm64"), ("Windows", "amd64"), ("Windows", "x86_64")
+    }:
+        raise RuntimeError("此版本支持 Apple Silicon Mac 和 Windows x64")
+    flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
     seen = set()
     for candidate in python_candidates():
         try:
@@ -58,6 +86,7 @@ def run_sync(selection):
             command = [str(path), *PYTHON_FLAGS, str(ROOT / "sync.py")]
             probe = subprocess.run(
                 [*command, "--check-runtime"], cwd=ROOT, capture_output=True, timeout=8,
+                creationflags=flags,
             )
         except (OSError, RuntimeError, subprocess.TimeoutExpired):
             continue
@@ -67,8 +96,9 @@ def run_sync(selection):
         return subprocess.run(
             [*command, "--sync"], input=json.dumps(selection), cwd=ROOT,
             capture_output=True, encoding="utf-8", errors="replace", timeout=180,
+            creationflags=flags,
         )
-    raise RuntimeError("未找到可加载插件依赖的 macOS arm64 CPython 3.9–3.14，请检查解释器和随包动态库")
+    raise RuntimeError("未找到可加载插件依赖的 CPython 3.9–3.14，请检查解释器架构和随包动态库")
 
 
 def choose_target():

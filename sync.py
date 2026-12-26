@@ -1,10 +1,11 @@
 # 从沙拉生词本读取词条，通过 AnkiConnect 增量导入本地 Anki。
-import fcntl
+import errno
 import html
 import json
 import platform
 import re
 import sys
+import sysconfig
 import time
 import unicodedata
 from pathlib import Path
@@ -15,6 +16,11 @@ ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT / "vendor"), str(ROOT)]
 import reader
 from v8_decoder import decode_record
+
+if sys.platform == "win32":
+    import msvcrt
+else:
+    import fcntl
 
 
 # 读取并解码 Chrome 存储中的生词记录，保留最新版本。
@@ -208,10 +214,16 @@ def main(profile, chrome_profile, deck):
     reader.validate_profile(chrome_profile)
     state = ROOT / "user_files"
     state.mkdir(exist_ok=True)
-    with (state / "sync.lock").open("a") as lock:
+    with (state / "sync.lock").open("a+b") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+            if sys.platform == "win32":
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            if exc.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                raise
             raise RuntimeError("已有同步任务正在运行") from None
         sync_notes(profile, chrome_profile, deck)
 
@@ -274,11 +286,13 @@ def parse_selection(pairs):
 if __name__ == "__main__":
     if (
         sys.implementation.name != "cpython"
-        or sys.platform != "darwin"
-        or platform.machine() != "arm64"
+        or not (
+            (sys.platform == "darwin" and platform.machine() == "arm64")
+            or (sys.platform == "win32" and sysconfig.get_platform() == "win-amd64")
+        )
         or not (3, 9) <= sys.version_info[:2] <= (3, 14)
     ):
-        sys.exit("需要 macOS arm64 CPython 3.9–3.14")
+        sys.exit("需要 macOS arm64 或 Windows x64 CPython 3.9–3.14")
     if sys.argv[1:] == ["--check-runtime"]:
         # The menu defers the LevelDB import. Check its native library before selecting Python.
         from dfindexeddb.leveldb import record

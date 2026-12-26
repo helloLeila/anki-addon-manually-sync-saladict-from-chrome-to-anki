@@ -1,5 +1,6 @@
 """LevelDB Zstandard decoder using the bundled, Python-independent C library."""
 
+import sys
 from ctypes import CDLL, c_char_p, c_size_t, c_uint, c_ulonglong, c_void_p, create_string_buffer
 from pathlib import Path
 
@@ -7,7 +8,8 @@ from pathlib import Path
 _MAX_OUTPUT = 64 * 1024 * 1024
 _UNKNOWN = (1 << 64) - 1
 _DST_TOO_SMALL = 70  # ZSTD_error_dstSize_tooSmall, zstd_errors.h
-_lib = CDLL(str(Path(__file__).with_name("libzstd.1.5.7.dylib")))
+_suffix = "dll" if sys.platform == "win32" else "dylib"
+_lib = CDLL(str(Path(__file__).resolve().with_name(f"libzstd.1.5.7.{_suffix}")))
 _lib.ZSTD_getFrameContentSize.argtypes = [c_char_p, c_size_t]
 _lib.ZSTD_getFrameContentSize.restype = c_ulonglong
 _lib.ZSTD_decompress.argtypes = [c_void_p, c_size_t, c_char_p, c_size_t]
