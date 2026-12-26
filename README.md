@@ -1,18 +1,24 @@
-# Anki Saladict Sync · 沙拉生词同步到 Anki
+# Chrome 沙拉查词同步到 Anki · Saladict for Chrome → Anki
 
-**[下载插件 20261226.6（.ankiaddon）](https://github.com/helloLeila/anki-saladict-sync/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)** · [查看最新版本](https://github.com/helloLeila/anki-saladict-sync/releases/latest) · [安装步骤](#二-安装-anki-和两个插件) · [第一次同步](#三-第一次同步)
+[中文](#zh) · [English](#english) · **[下载插件 / Download .ankiaddon](https://github.com/helloLeila/anki-saladict-sync/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)** · [Releases](https://github.com/helloLeila/anki-saladict-sync/releases/latest)
 
-在 Chrome 里接连读几篇英文论文，上一篇刚查过的词，到了下一篇又忘了。可每遇到一个生词就停下来，把单词、释义和原句逐一复制到 Anki，又容易打断阅读。
+**Anki 桌面插件**，把你在 Chrome 沙拉查词生词本里收藏的词批量做成复习卡，保留释义、原句和笔记。
 
-用沙拉查词把生词和原句一起收藏，**读完再一次导入 Anki**。
+An **Anki desktop add-on** that turns words saved in Saladict for Chrome into flashcards with definitions, original sentences and notes.
 
-比如，你在论文的实验结果里读到这样一句话。
+<a id="zh"></a>
+
+[安装步骤](#二-安装-anki-和两个插件) · [第一次同步](#三-第一次同步) · [常见问题](#四-常见问题)
+
+假设你在一篇论文的实验结果里读到这句话。
 
 > The results were **robust** across different datasets.
 
-1. **阅读时**，选中 `robust`，用沙拉查词查一下。在这句话里，`robust` 形容实验结果在不同数据集上都很稳健。点心形图标，把这个词连同释义和原句存进生词本，继续往下读。
-2. **读完后**，在同一台电脑的 Anki 桌面版里点 **工具 → 同步沙拉生词**，选好牌组，点 **开始同步**。插件会把这次阅读中收藏的新词一起做成卡片。
-3. **复习时**，看到卡片正面的 `robust`，先回想它在论文里形容什么，再翻到背面，对照保存的释义和原句。按实际记忆情况评分，Anki 会安排下一次复习。
+这里的 `robust` 怎么理解？换了几个数据集，实验结果依然稳定。读到这里，在 Chrome 里选中 `robust`，用沙拉查词把「稳健的」和这句原文一起存进生词本，接着读。
+
+读完手头几篇论文，打开 Anki，点 **工具 → 同步沙拉生词**，选择「英语::生词」牌组，点 **开始同步**。这几篇论文里收藏的新词就都有了各自的卡片。
+
+复习时，卡片正面只有 **robust**。先想想论文里说的是什么保持了稳定，再翻到背面，看看当时保存的释义和原句。给这次回忆打分后，Anki 会安排下次复习。
 
 **已经安装 Anki 和 AnkiConnect？** 下载上方的 `.ankiaddon`，在 Anki 里点 **工具 → 插件 → 从文件安装**，选中原文件，重启 Anki。若你下载的是源码 ZIP 或已用 Git 克隆仓库，可按[手动安装步骤](#从源码手动安装)操作。
 
@@ -147,7 +153,7 @@ addons21/
 | 提示笔记类型或字段错误 | 在「工具 → 管理笔记类型」中核对 `Saladict Word` 的大小写和空格，按提示补齐字段后重试 |
 | 未找到可加载插件依赖的 Python | 检查解释器架构和 vendor 中的 libzstd 动态库，macOS arm64 用 .dylib，Windows x64 用 .dll |
 | 不支持的 Blink、V8 版本或标签 | 当前解码器支持 Blink 21、V8 15 和 16 的部分结构。反馈时附版本和错误提示即可，省略个人词条和数据库 |
-| 写入核验失败 | 按提示中的笔记编号和字段在浏览器里核对。部分笔记可能已经写入，重复同步会跳过已有词条 |
+| 写入核验失败 | 按提示中的笔记编号和字段在 Anki 的「浏览」（Browse）窗口中核对。部分笔记可能已经写入，重复同步会跳过已有词条 |
 
 ### （二） 更新插件
 
@@ -246,3 +252,103 @@ macOS 已用合成数据在 CPython 3.9.6、3.10.21、3.11.16、3.12.14、3.13.4
 本项目的原创代码按 [GNU Affero General Public License 第 3 版或任何后续版本](LICENSE)（`AGPL-3.0-or-later`）发布。[源码与构建说明](https://github.com/helloLeila/anki-saladict-sync#六-开发与验证)可公开查阅。
 
 随包提供的 [dfindexeddb](licenses/dfindexeddb-20260210/LICENSE) 使用 Apache-2.0 许可证，[libzstd](licenses/libzstd-1.5.7/LICENSE) 使用 BSD 许可证。两种平台使用的 libzstd 版本均为 [1.5.7](https://github.com/facebook/zstd/releases/tag/v1.5.7)。
+
+<a id="english"></a>
+
+## English
+
+[中文](#zh) · [Installation](#install) · [First sync](#first-sync) · [Troubleshooting](#help)
+
+Imagine you come across this sentence in a paper.
+
+> The results were **robust** across different datasets.
+
+What stayed consistent when the researchers changed datasets? Select `robust` in Chrome, look it up in Saladict and save the meaning that fits here along with the sentence. Then keep reading.
+
+When you finish reading, open **Tools → 同步沙拉生词** in Anki, select a deck and click **开始同步**. The next time Anki shows you *robust*, try to recall what the authors were describing before you turn the card over. Check the definition and the original sentence, then rate your recall so Anki can schedule your next review.
+
+**Platforms.** Apple Silicon Macs and Windows x64 (beta) use the same file. Windows desktop installation and live imports still need verification. Intel Macs, Windows on ARM, 32-bit Windows and Linux are unsupported.
+
+**Your data.** The first sync reads the entire Saladict word list for the Chrome profile you select. Notes may include personal annotations, source sentences, page titles and full URLs, including query parameters. If you sync your Anki collection to AnkiWeb, those fields can travel with it.
+
+### 1. Save a word in Chrome
+
+1. Open [Saladict in the Chrome Web Store](https://chromewebstore.google.com/detail/cdonnmffkdaoajfknoeeecmchibpmkmg) in the profile you use for reading. Click **Add to Chrome → Add extension**. Open the extensions menu and pin Saladict.
+2. Select `robust` in the sentence above and open the lookup panel. You can also click the toolbar icon and type the word.
+3. Click the heart to save the word. Check the definition and sentence in the editor, then save. Open Saladict’s vocabulary list from the extension’s context menu and check that `robust` is there. Lookup history alone does not count. [Saladict manual](https://saladict.crimx.com/manual)
+4. If you use several profiles, open `chrome://version` in this window. Note the last folder of **Profile Path**, such as `Default` or `Profile 2`.
+
+<a id="install"></a>
+
+### 2. Install Anki and both add-ons
+
+1. Download [Anki Desktop](https://apps.ankiweb.net/#download). On [macOS](https://docs.ankiweb.net/manual/platform/mac/installing), open the DMG and drag Anki to Applications. On [Windows](https://docs.ankiweb.net/manual/platform/windows/installing), run the x64 installer. Open Anki, complete the first launch and select a profile.
+2. Use an existing regular deck or choose **Create Deck**. Enter `English::Vocabulary` to create a subdeck called Vocabulary under English.
+3. Install [AnkiConnect](https://ankiweb.net/shared/info/2055492159) through **Tools → Add-ons → Get Add-ons**. Enter `2055492159` and confirm. This code is for AnkiConnect only.
+4. Download the `.ankiaddon` file under **Assets** on the [latest release page](https://github.com/helloLeila/anki-saladict-sync/releases/latest). In **Tools → Add-ons → Install from file**, select the file as downloaded. Leave it compressed.
+5. Make sure both AnkiConnect and **沙拉生词同步** are enabled. Quit Anki completely (⌘Q on macOS), reopen it and look for **Tools → 同步沙拉生词**. The add-on’s own controls are in Chinese. Choose **取消** (Cancel) to check the dialog without importing anything.
+
+#### Manual installation from a ZIP or Git clone
+
+If you already installed the release file, skip this section.
+
+1. Extract **Code → Download ZIP** or open your clone. Locate the folder containing `__init__.py`, `manifest.json` and `vendor`.
+2. Open **Tools → Add-ons → View Files** in Anki. If it opens inside another add-on, go up to `addons21`. Leave the folder open and quit Anki.
+3. Create `leila_saladict_sync` under `addons21`. Copy the following files and both complete directories from the source folder. If this add-on is already there, use the update instructions below.
+
+```text
+addons21/
+└── leila_saladict_sync/
+    ├── __init__.py
+    ├── manifest.json
+    ├── reader.py
+    ├── sync.py
+    ├── v8_decoder.py
+    ├── LICENSE
+    ├── vendor/
+    └── licenses/
+```
+
+Check that `addons21/leila_saladict_sync/__init__.py` exists directly at this path. An extra `anki-saladict-sync-main` folder prevents loading. Reopen Anki and check the Tools menu.
+
+<a id="first-sync"></a>
+
+### 3. Import and review your cards
+
+Open **Tools → 同步沙拉生词**. The main toolbar’s Sync button handles Anki’s own collection sync.
+
+| Control | What to select |
+| --- | --- |
+| Anki 用户 | The active Anki profile. To change it, click **切换用户…** (Switch Profile), select the profile and reopen the dialog. |
+| Chrome 配置 | Select the folder name from `chrome://version`. A single available profile is selected automatically. |
+| 目标牌组 | The first regular deck is selected each time. Choose `English::Vocabulary` if you created it above. |
+
+Click **开始同步** (Start sync) and keep this profile open. The add-on reads the newest entries first and creates the `Saladict Word` note type if needed.
+
+If `robust` is your only saved word and is new to this profile, expect **已核对 1 条，新增 1 条，跳过 0 条** (1 checked, 1 added, 0 skipped). Open **Browse**, paste the search below and press Enter. Substitute your actual deck name.
+
+```text
+deck:"English::Vocabulary" note:"Saladict Word" tag:Saladict
+```
+
+Select the note and click **Preview**. Check the word on the front and the definition and sentence on the back. Repeat the import with the same data and expect **新增 0 条** (0 added).
+
+Run the same command from Tools after each reading session. The add-on skips entries that match an existing date value or a word after trimming whitespace and ignoring case. This applies across all decks in the current profile for this note type. To find a word saved elsewhere, search for `note:"Saladict Word" tag:Saladict`. Editing or deleting a word in Saladict leaves the existing Anki note intact.
+
+<a id="help"></a>
+
+### 4. Troubleshooting and updates
+
+| Problem | What to check |
+| --- | --- |
+| Missing download or menu item | Find the `.ankiaddon` under [Releases](https://github.com/helloLeila/anki-saladict-sync/releases), enable it in **Tools → Add-ons** and restart Anki. |
+| Start button disabled | Select a Chrome profile and a regular deck. Create a deck if needed and reopen the dialog. |
+| No saved words found | Check the folder in `chrome://version`, the word list and the extension ID `cdonnmffkdaoajfknoeeecmchibpmkmg` in `chrome://extensions`. |
+| AnkiConnect unavailable | Enable AnkiConnect and open your profile. The add-on uses API v6 at `127.0.0.1:8765` and has no API key setting. |
+| Profile or deck mismatch | Use **File → Switch Profile**, then reopen the dialog and reselect the deck. |
+| Note type or fields missing | Check capitalization and required fields in **Tools → Manage Note Types**. |
+| Python unavailable | Check the interpreter architecture and the bundled libzstd DLL or dylib. See the runtime requirements below. |
+| Unknown Blink or V8 format | The decoder handles a subset of Blink 21 and V8 15–16. Report the version and error message without sharing private records. |
+| Verification failed | Look up the note ID and field in Anki’s Browse window. Earlier batches may already be saved. Retry after checking the notes. |
+
+To update, wait for the current import to finish and install the latest release file. Worker changes apply on the next sync. Restart Anki to load menu changes. Pulling changes into a separate Git clone only updates that clone.
