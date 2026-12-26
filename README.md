@@ -1,8 +1,18 @@
-# 沙拉生词同步到 Anki
+# Anki Saladict Sync · 沙拉生词同步到 Anki
 
-**[下载插件 20261226.6（.ankiaddon）](https://github.com/helloLeila/leila_saladict_sync/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)** · [查看最新版本](https://github.com/helloLeila/leila_saladict_sync/releases/latest) · [安装步骤](#二-安装-anki-和两个插件) · [第一次同步](#三-第一次同步)
+**[下载插件 20261226.6（.ankiaddon）](https://github.com/helloLeila/anki-saladict-sync/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)** · [查看最新版本](https://github.com/helloLeila/anki-saladict-sync/releases/latest) · [安装步骤](#二-安装-anki-和两个插件) · [第一次同步](#三-第一次同步)
 
-在 Chrome 里用沙拉查词收藏生词，再到同一台电脑的 Anki 桌面版里点 **工具 → 同步沙拉生词**。插件把新词做成卡片，正面显示单词，背面显示你保存的释义、例句、笔记和网页标题。
+在 Chrome 里接连读几篇英文论文，上一篇刚查过的词，到了下一篇又忘了。可每遇到一个生词就停下来，把单词、释义和原句逐一复制到 Anki，又容易打断阅读。
+
+用沙拉查词把生词和原句一起收藏，**读完再一次导入 Anki**。
+
+比如，你在论文的实验结果里读到这样一句话。
+
+> The results were **robust** across different datasets.
+
+1. **阅读时**，选中 `robust`，用沙拉查词查一下。在这句话里，`robust` 形容实验结果在不同数据集上都很稳健。点心形图标，把这个词连同释义和原句存进生词本，继续往下读。
+2. **读完后**，在同一台电脑的 Anki 桌面版里点 **工具 → 同步沙拉生词**，选好牌组，点 **开始同步**。插件会把这次阅读中收藏的新词一起做成卡片。
+3. **复习时**，看到卡片正面的 `robust`，先回想它在论文里形容什么，再翻到背面，对照保存的释义和原句。按实际记忆情况评分，Anki 会安排下一次复习。
 
 **已经安装 Anki 和 AnkiConnect？** 下载上方的 `.ankiaddon`，在 Anki 里点 **工具 → 插件 → 从文件安装**，选中原文件，重启 Anki。若你下载的是源码 ZIP 或已用 Git 克隆仓库，可按[手动安装步骤](#从源码手动安装)操作。
 
@@ -14,9 +24,9 @@
 
 1. 在平时用来查词的 Chrome 窗口打开 [沙拉查词-聚合词典划词翻译](https://chromewebstore.google.com/detail/cdonnmffkdaoajfknoeeecmchibpmkmg?hl=zh-CN)。点 **添加至 Chrome → 添加扩展程序**。
 2. 点地址栏右侧的拼图图标，找到「沙拉查词」，点旁边的图钉。以后点工具栏里的沙拉查词图标就能打开查词面板。
-3. 打开一篇英文网页，选中一个词，例如 `example`。如果选词后出现小图标，把鼠标移到上面打开面板。也可以直接点工具栏里的沙拉查词图标，输入 `example` 查询。
+3. 在本页的英文例句中选中 `robust`。如果选词后出现小图标，把鼠标移到上面打开面板。也可以直接点工具栏里的沙拉查词图标，输入 `robust` 查询。
 4. 点查词面板上的心形图标，把这个词加入生词本。如果弹出编辑框，检查释义和例句，保存后再关闭。
-5. 右键点工具栏里的沙拉查词图标，打开 **生词本**，确认能找到 `example`。**只出现在查词历史里的词不会导入。** [沙拉查词使用手册](https://saladict.crimx.com/manual)
+5. 右键点工具栏里的沙拉查词图标，打开 **生词本**，确认能找到 `robust`。**只出现在查词历史里的词不会导入。** [沙拉查词使用手册](https://saladict.crimx.com/manual)
 
 如果你有多个 Chrome 用户，在刚才收藏单词的窗口中打开 `chrome://version`。找到「个人资料路径」（Profile Path），记下最后一段。路径以 `Profile 2` 结尾，稍后就在 Anki 里选 `Profile 2`。
 
@@ -52,7 +62,7 @@
 
 #### 2.3.1 从文件安装（推荐）
 
-1. 打开 [GitHub 最新发布页](https://github.com/helloLeila/leila_saladict_sync/releases/latest)，展开 **Assets**，下载文件名以 `.ankiaddon` 结尾的附件。已有安装包可跳过这一步。
+1. 打开 [GitHub 最新发布页](https://github.com/helloLeila/anki-saladict-sync/releases/latest)，展开 **Assets**，下载文件名以 `.ankiaddon` 结尾的附件。已有安装包可跳过这一步。
 2. 在 Anki 里点 **工具 → 插件 → 从文件安装**（Install from file）。选中刚下载的文件，例如 `saladict-sync-20261226.6.ankiaddon`，确认安装。
 3. 检查 AnkiConnect 和「沙拉生词同步」都已启用，按下方的「检查安装结果」操作。
 
@@ -60,7 +70,7 @@
 
 #### 2.3.2 从源码手动安装
 
-1. 在 [GitHub 仓库](https://github.com/helloLeila/leila_saladict_sync) 点 **Code → Download ZIP**，解压 `leila_saladict_sync-main.zip`。如果已经执行过 `git clone`，直接打开克隆目录。找到同时包含 `__init__.py`、`manifest.json` 和 `vendor` 的那一层。
+1. 在 [GitHub 仓库](https://github.com/helloLeila/anki-saladict-sync) 点 **Code → Download ZIP**，解压 `anki-saladict-sync-main.zip`。如果已经执行过 `git clone`，直接打开克隆目录。找到同时包含 `__init__.py`、`manifest.json` 和 `vendor` 的那一层。
 2. 在 Anki 中点 **工具 → 插件 → 查看文件**（View Files）。如果打开的是某个插件的文件夹，向上返回一级，直到当前文件夹名为 `addons21`。保留这个文件管理器窗口，完全退出 Anki。[Anki 插件目录说明](https://docs.ankiweb.net/addons/addon-folders)
 3. 在 `addons21` 里新建 `leila_saladict_sync` 文件夹。若已有同名文件夹，请按第四节更新已有插件，避免重复安装。
 4. 从第 1 步的源码目录复制下图所列的文件和两个完整子文件夹。保留原来的 Git 工作目录，方便以后拉取更新。想生成可分享的单文件安装包，可按[第六节](#六-开发与验证)打包。
@@ -78,7 +88,7 @@ addons21/
     └── licenses/
 ```
 
-**打开 `addons21/leila_saladict_sync/` 就应看到 `__init__.py`。** 如果中间还隔着一层 `leila_saladict_sync-main`，把上图列出的内容移到上一层。
+**打开 `addons21/leila_saladict_sync/` 就应看到 `__init__.py`。** 如果中间还隔着一层 `anki-saladict-sync-main`，把上图列出的内容移到上一层。
 
 ### （四） 检查安装结果
 
@@ -101,7 +111,7 @@ addons21/
 
 ### （二） 在 Anki 里找到新卡片
 
-如果生词本只有 `example`，而且当前用户还没导入过这个词，预期提示如下。
+如果生词本只有 `robust`，而且当前用户还没导入过这个词，预期提示如下。
 
 ```text
 本地 Anki 已核对 1 条，新增 1 条，跳过 0 条。
@@ -128,7 +138,7 @@ addons21/
 
 | 现象 | 检查方法 |
 | --- | --- |
-| 找不到下载文件 | 在 [Releases](https://github.com/helloLeila/leila_saladict_sync/releases) 的 Assets 下选择 .ankiaddon 文件 |
+| 找不到下载文件 | 在 [Releases](https://github.com/helloLeila/anki-saladict-sync/releases) 的 Assets 下选择 .ankiaddon 文件 |
 | 「开始同步」是灰色的 | 选中 Chrome 配置和目标牌组。没有普通牌组时，回到 Anki 创建牌组，再打开同步窗口 |
 | 找不到“同步沙拉生词” | 到 **工具 → 插件** 确认已安装并启用“沙拉生词同步”，然后重启 Anki |
 | AnkiConnect 未就绪 | 检查插件是否启用、目标用户是否已打开。本版使用 API v6 和默认本地端口，未提供 API 密钥配置 |
@@ -141,7 +151,7 @@ addons21/
 
 ### （二） 更新插件
 
-等当前同步结束后，到 [最新发布页](https://github.com/helloLeila/leila_saladict_sync/releases/latest) 下载新版 `.ankiaddon`，再用「从文件安装」更新。手动复制过源码的用户也可以用这个方法更新。单独执行 `git pull` 只会更新克隆目录，已复制到 Anki 的文件需要另行更新。后台同步脚本在下次同步时生效。菜单和配置窗口的改动由 Anki 启动时加载，需完全退出并重新打开 Anki 一次才能生效。
+等当前同步结束后，到 [最新发布页](https://github.com/helloLeila/anki-saladict-sync/releases/latest) 下载新版 `.ankiaddon`，再用「从文件安装」更新。手动复制过源码的用户也可以用这个方法更新。单独执行 `git pull` 只会更新克隆目录，已复制到 Anki 的文件需要另行更新。后台同步脚本在下次同步时生效。菜单和配置窗口的改动由 Anki 启动时加载，需完全退出并重新打开 Anki 一次才能生效。
 
 ## 五. 自定义笔记类型和卡片模板
 
@@ -192,8 +202,8 @@ addons21/
 在已安装 Git 的电脑上操作。在终端或 PowerShell 中进入想存放项目的目录，执行以下命令。已经克隆过仓库的用户可以直接进入项目目录。
 
 ```bash
-git clone https://github.com/helloLeila/leila_saladict_sync.git
-cd leila_saladict_sync
+git clone https://github.com/helloLeila/anki-saladict-sync.git
+cd anki-saladict-sync
 ```
 
 在仓库根目录应能看到 `__init__.py` 和 `manifest.json`。执行下面一条命令即可从当前提交生成安装包。
@@ -225,7 +235,7 @@ python3 -ISB tests/test_sync.py
 
 Windows 终端可将以上命令中的 `python3` 换成 `python.exe`。
 
-[GitHub Actions 测试记录](https://github.com/helloLeila/leila_saladict_sync/actions/runs/51934109199)中，Windows Server 2025 x64 的 CPython 3.10、3.11、3.12、3.13、3.14 和 macOS 15 的 CPython 3.13、3.14 都通过了运行时预检和自动化测试。Windows 上的 CPython 3.9 尚未验证。Windows 验收还需用独立测试用户和合成生词检查安装、配置、首次导入与重复同步。
+[GitHub Actions 测试记录](https://github.com/helloLeila/anki-saladict-sync/actions/runs/51934109199)中，Windows Server 2025 x64 的 CPython 3.10、3.11、3.12、3.13、3.14 和 macOS 15 的 CPython 3.13、3.14 都通过了运行时预检和自动化测试。Windows 上的 CPython 3.9 尚未验证。Windows 验收还需用独立测试用户和合成生词检查安装、配置、首次导入与重复同步。
 
 macOS 已用合成数据在 CPython 3.9.6、3.10.21、3.11.16、3.12.14、3.13.4、3.13.17 和 3.14.7 上完成隔离回归，其中 3.13.17 来自 Anki 26.11 内置解释器。仓库中的 24 项测试覆盖动态库解压、互斥锁、Windows 路径、快照复制、基础卡与填空卡校验、批量报错提示、首次自动创建、已有类型复用、缺字段阻断、创建超时重试、手动选择、目录校验、查询缺失、写入内容不符及批次间切换用户或牌组。真实 Chrome 生词库及各版本 Anki 桌面安装仍待验证。
 
@@ -233,6 +243,6 @@ macOS 已用合成数据在 CPython 3.9.6、3.10.21、3.11.16、3.12.14、3.13.4
 
 ## 七. 开源许可
 
-本项目的原创代码按 [GNU Affero General Public License 第 3 版或任何后续版本](LICENSE)（`AGPL-3.0-or-later`）发布。[源码与构建说明](https://github.com/helloLeila/leila_saladict_sync#六-开发与验证)可公开查阅。
+本项目的原创代码按 [GNU Affero General Public License 第 3 版或任何后续版本](LICENSE)（`AGPL-3.0-or-later`）发布。[源码与构建说明](https://github.com/helloLeila/anki-saladict-sync#六-开发与验证)可公开查阅。
 
 随包提供的 [dfindexeddb](licenses/dfindexeddb-20260210/LICENSE) 使用 Apache-2.0 许可证，[libzstd](licenses/libzstd-1.5.7/LICENSE) 使用 BSD 许可证。两种平台使用的 libzstd 版本均为 [1.5.7](https://github.com/facebook/zstd/releases/tag/v1.5.7)。
