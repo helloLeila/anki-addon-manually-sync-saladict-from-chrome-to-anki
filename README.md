@@ -1,8 +1,10 @@
 # 沙拉生词同步到 Anki
 
-**[下载插件 20261226.6（.ankiaddon）](https://github.com/helloLeila/leila_saladict_sync/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)** · [安装步骤](#二-安装-anki-和两个插件) · [第一次同步](#三-第一次同步)
+**[下载插件 20261226.6（.ankiaddon）](https://github.com/helloLeila/leila_saladict_sync/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)** · [查看最新版本](https://github.com/helloLeila/leila_saladict_sync/releases/latest) · [安装步骤](#二-安装-anki-和两个插件) · [第一次同步](#三-第一次同步)
 
 在 Chrome 里用沙拉查词收藏生词，再到同一台电脑的 Anki 桌面版里点 **工具 → 同步沙拉生词**。插件把新词做成卡片，正面显示单词，背面显示你保存的释义、例句、笔记和网页标题。
+
+**已经安装 Anki 和 AnkiConnect？** 下载上方的 `.ankiaddon`，在 Anki 里点 **工具 → 插件 → 从文件安装**，选中原文件，重启 Anki。若你下载的是源码 ZIP 或已用 Git 克隆仓库，可按[手动安装步骤](#从源码手动安装)操作。
 
 **首次同步会读取所选 Chrome 配置的整个生词本。** 导入的笔记可能包含上下文、个人笔记、网页标题和完整网址（包括查询参数）。如果使用 Anki 的云同步，这些内容可能随笔记同步到 AnkiWeb。
 
@@ -39,15 +41,49 @@
 2. 点 **获取插件**（Get Add-ons），输入 `2055492159`，点「确定」。
 3. 等安装完成，确认插件列表里有 AnkiConnect。先留在这个窗口，装好下一个插件后一起重启。
 
-### （三） 从文件安装「沙拉生词同步」
+### （三） 从 GitHub 安装「沙拉生词同步」
 
-**编号 `2055492159` 只用于 AnkiConnect。「沙拉生词同步」用 `.ankiaddon` 文件安装。**
+**下面两种方式选一种即可。** 编号 `2055492159` 只用于 AnkiConnect。
 
-1. [下载 saladict-sync-20261226.6.ankiaddon](https://github.com/helloLeila/leila_saladict_sync/releases/download/v20261226.6/saladict-sync-20261226.6.ankiaddon)。已有安装包可跳过此步。只有 Git 源码时，可以[自行打包](#六-开发与验证)。
-2. 在下载目录中找到后缀为 `.ankiaddon` 的文件，**直接保留原文件，无需解压**。GitHub 页面上的 Source code 压缩包供开发使用。
-3. 回到 Anki 的 **工具 → 插件**，点 **从文件安装**（Install from file），选择 `.ankiaddon` 文件并确认。
-4. 确认列表中的 AnkiConnect 和「沙拉生词同步」都已启用。完全退出 Anki（Mac 按 `⌘Q`），再打开一次，进入要接收生词的本地用户。
-5. 打开 **工具** 菜单，找到 **同步沙拉生词**。点开后应能看到 Anki 用户、Chrome 配置和目标牌组三项。只想检查安装时，点 **取消** 即可，插件不会写入笔记。
+| 你拿到的文件 | 安装方式 |
+| --- | --- |
+| Releases 里的 `.ankiaddon` 安装包 | 推荐。直接用 Anki 的「从文件安装」，无需解压 |
+| Code → Download ZIP、Source code (zip) 或 Git 克隆的目录 | 把运行文件复制到 Anki 插件目录，无需重新打包 |
+
+#### 2.3.1 从文件安装（推荐）
+
+1. 打开 [GitHub 最新发布页](https://github.com/helloLeila/leila_saladict_sync/releases/latest)，展开 **Assets**，下载文件名以 `.ankiaddon` 结尾的附件。已有安装包可跳过这一步。
+2. 在 Anki 里点 **工具 → 插件 → 从文件安装**（Install from file）。选中刚下载的文件，例如 `saladict-sync-20261226.6.ankiaddon`，确认安装。
+3. 检查 AnkiConnect 和「沙拉生词同步」都已启用，按下方的「检查安装结果」操作。
+
+<a id="从源码手动安装"></a>
+
+#### 2.3.2 从源码手动安装
+
+1. 在 [GitHub 仓库](https://github.com/helloLeila/leila_saladict_sync) 点 **Code → Download ZIP**，解压 `leila_saladict_sync-main.zip`。如果已经执行过 `git clone`，直接打开克隆目录。找到同时包含 `__init__.py`、`manifest.json` 和 `vendor` 的那一层。
+2. 在 Anki 中点 **工具 → 插件 → 查看文件**（View Files）。如果打开的是某个插件的文件夹，向上返回一级，直到当前文件夹名为 `addons21`。保留这个文件管理器窗口，完全退出 Anki。[Anki 插件目录说明](https://docs.ankiweb.net/addons/addon-folders)
+3. 在 `addons21` 里新建 `leila_saladict_sync` 文件夹。若已有同名文件夹，请按第四节更新已有插件，避免重复安装。
+4. 从第 1 步的源码目录复制下图所列的文件和两个完整子文件夹。保留原来的 Git 工作目录，方便以后拉取更新。想生成可分享的单文件安装包，可按[第六节](#六-开发与验证)打包。
+
+```text
+addons21/
+└── leila_saladict_sync/
+    ├── __init__.py
+    ├── manifest.json
+    ├── reader.py
+    ├── sync.py
+    ├── v8_decoder.py
+    ├── LICENSE
+    ├── vendor/
+    └── licenses/
+```
+
+**打开 `addons21/leila_saladict_sync/` 就应看到 `__init__.py`。** 如果中间还隔着一层 `leila_saladict_sync-main`，把上图列出的内容移到上一层。
+
+### （四） 检查安装结果
+
+1. 如果 Anki 还在运行，完全退出它（Mac 按 `⌘Q`）。重新打开 Anki，进入要接收生词的用户。
+2. 点 **工具 → 同步沙拉生词**。看到「Anki 用户」「Chrome 配置」「目标牌组」三项就说明菜单已加载。只检查安装时点 **取消**，不会写入笔记。要验证导入，请继续第三节。
 
 ## 三. 第一次同步
 
@@ -105,7 +141,7 @@
 
 ### （二） 更新插件
 
-更新前先等当前任务结束，再从文件安装新版。后台同步脚本在下次同步时生效。菜单和配置窗口的改动由 Anki 启动时加载，需完全退出并重新打开 Anki 一次才能生效。
+等当前同步结束后，到 [最新发布页](https://github.com/helloLeila/leila_saladict_sync/releases/latest) 下载新版 `.ankiaddon`，再用「从文件安装」更新。手动复制过源码的用户也可以用这个方法更新。单独执行 `git pull` 只会更新克隆目录，已复制到 Anki 的文件需要另行更新。后台同步脚本在下次同步时生效。菜单和配置窗口的改动由 Anki 启动时加载，需完全退出并重新打开 Anki 一次才能生效。
 
 ## 五. 自定义笔记类型和卡片模板
 
@@ -166,7 +202,7 @@ cd leila_saladict_sync
 git archive --format=zip --output=../saladict-sync-20261226.6.ankiaddon HEAD -- __init__.py manifest.json reader.py sync.py v8_decoder.py vendor licenses LICENSE
 ```
 
-文件位于仓库的**上一级目录**，名为 `saladict-sync-20261226.6.ankiaddon`。按第二节「从文件安装」的第 3 步继续。再次执行会更新同名文件。命令只打包 `HEAD` 中的运行文件和依赖许可证，工作区中尚未提交的改动不会进入安装包。
+文件位于仓库的**上一级目录**，名为 `saladict-sync-20261226.6.ankiaddon`。按第二节「从文件安装」的第 2 步继续。再次执行会更新同名文件。命令只打包 `HEAD` 中的运行文件和依赖许可证，工作区中尚未提交的改动不会进入安装包。
 
 Anki 要求入口文件位于压缩包根目录。直接压缩整个仓库会多出一层目录。[Anki 插件打包说明](https://docs.ankiweb.net/addons/sharing)
 
