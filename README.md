@@ -253,8 +253,6 @@ macOS 已用合成数据在 CPython 3.9.6、3.10.21、3.11.16、3.12.14、3.13.4
 
 随包提供的 [dfindexeddb](licenses/dfindexeddb-20260210/LICENSE) 使用 Apache-2.0 许可证，[libzstd](licenses/libzstd-1.5.7/LICENSE) 使用 BSD 许可证。两种平台使用的 libzstd 版本均为 [1.5.7](https://github.com/facebook/zstd/releases/tag/v1.5.7)。
 
-<a id="english"></a>
-
 ## English
 
 [中文](#zh) · [Installation](#install) · [First sync](#first-sync) · [Troubleshooting](#help)
