@@ -1,8 +1,10 @@
 # 沙拉生词同步到 Anki
 
+**[下载插件 20261226.5（.ankiaddon）](https://github.com/helloLeila/leila_saladict_sync/releases/download/v20261226.5/saladict-sync-20261226.5.ankiaddon)** · [安装步骤](#二-安装-anki-和两个插件) · [第一次同步](#三-第一次同步)
+
 在 Chrome 里用沙拉查词收藏生词，再到同一台电脑的 Anki 桌面版里点 **工具 → 同步沙拉生词**。插件把新词做成卡片，正面显示单词，背面显示你保存的释义、例句、笔记和网页标题。
 
-**首次同步会读取所选 Chrome 配置的整个生词本。** 下面用 `example` 演示操作。生词本里已有的其他词也会一起处理。已经装好插件的用户可以直接看[第一次同步](#三-第一次同步)。
+**首次同步会读取所选 Chrome 配置的整个生词本。** 下面用 `example` 演示操作。生词本里已有的其他词也会一起处理。
 
 适用平台为 Apple Silicon Mac 和 Windows x64（测试版），两者使用同一个安装包。Windows 仍待桌面安装和实际导入验证。Intel Mac、Windows ARM64、32 位 Windows 和 Linux 暂未支持。
 
@@ -41,10 +43,8 @@
 
 **编号 `2055492159` 只用于 AnkiConnect。「沙拉生词同步」用 `.ankiaddon` 文件安装。**
 
-已经拿到 `saladict-sync-20261226.5.ankiaddon` 的用户可直接从第 3 步开始。只有 Git 源码时，可以[自行打包](#六-开发与验证)。
-
-1. 登录有仓库读取权限的 GitHub 账号，打开 [插件构建记录](https://github.com/helloLeila/leila_saladict_sync/actions/workflows/test.yml)。点开 `main` 上最近一次带绿色对勾的运行记录。
-2. 在页面底部的 **Artifacts** 中点 `saladict-sync`。解压下载的 ZIP，找到里面的 `.ankiaddon` 文件。**只解压外层 ZIP，保留 `.ankiaddon` 原样。**
+1. [下载 saladict-sync-20261226.5.ankiaddon](https://github.com/helloLeila/leila_saladict_sync/releases/download/v20261226.5/saladict-sync-20261226.5.ankiaddon)。已有安装包可跳过此步。只有 Git 源码时，可以[自行打包](#六-开发与验证)。
+2. 在下载目录中找到后缀为 `.ankiaddon` 的文件，**直接保留原文件，无需解压**。GitHub 页面上的 Source code 压缩包供开发使用。
 3. 回到 Anki 的 **工具 → 插件**，点 **从文件安装**（Install from file），选择 `.ankiaddon` 文件并确认。
 4. 确认列表中的 AnkiConnect 和「沙拉生词同步」都已启用。完全退出 Anki（Mac 按 `⌘Q`），再打开一次，进入要接收生词的本地用户。
 5. 打开 **工具** 菜单，找到 **同步沙拉生词**。点开后应能看到 Anki 用户、Chrome 配置和目标牌组三项。只想检查安装时，点 **取消** 即可，插件不会写入笔记。
@@ -92,7 +92,7 @@
 
 | 现象 | 检查方法 |
 | --- | --- |
-| 找不到下载文件 | 确认已登录 GitHub 且能访问仓库。如果构建产物已过期，请按第六节从源码打包 |
+| 找不到下载文件 | 确认已登录 GitHub 且能访问仓库。在 [Releases](https://github.com/helloLeila/leila_saladict_sync/releases) 的 Assets 下选择 .ankiaddon 文件 |
 | 「开始同步」是灰色的 | 选中 Chrome 配置和目标牌组。没有普通牌组时，回到 Anki 创建牌组，再打开同步窗口 |
 | 找不到“同步沙拉生词” | 到 **工具 → 插件** 确认已安装并启用“沙拉生词同步”，然后重启 Anki |
 | AnkiConnect 未就绪 | 检查插件是否启用、目标用户是否已打开。本版使用 API v6 和默认本地端口，未提供 API 密钥配置 |
